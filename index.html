@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Smart Task Board — Advanced</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>🧠 Smart Task Board</h1>
+      <div class="header-actions">
+        <input type="text" id="search-input" placeholder="Search tasks..." />
+        <button id="add-list-btn">+ Add List</button>
+        <button id="export-btn" title="Export JSON">📤</button>
+        <button id="import-btn" title="Import JSON">📥</button>
+        <button id="sound-toggle" title="Toggle reminder sound">🔔</button>
+        <button id="theme-toggle" title="Toggle theme">🌙</button>
+        <input type="file" id="file-input" accept="application/json" hidden />
+      </div>
+    </header>
+
+    <main id="board" class="board"></main>
+
+    <!-- Modal -->
+    <div id="modal" class="modal hidden" aria-hidden="true">
+      <div class="modal-content" role="dialog" aria-modal="true">
+        <h2 id="modal-title">Modal</h2>
+        <form id="modal-form">
+          <label>
+            <span class="sr">Text</span>
+            <input
+              type="text"
+              id="modal-input"
+              placeholder="Enter title or task text..."
+              required
+            />
+          </label>
+          <label>
+            <span class="sr">Deadline</span>
+            <input type="date" id="deadline-input" />
+          </label>
+          <div class="modal-buttons">
+            <button type="submit" id="modal-submit">Save</button>
+            <button type="button" id="modal-cancel">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Toasts -->
+    <div id="toast-container" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
